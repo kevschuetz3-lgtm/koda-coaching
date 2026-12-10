@@ -527,6 +527,60 @@
     // Each override replaces the listed day(s) with a limited slot list.
     // Optional flags: noSaturday:true hides the Saturday grid (no Saturday classes that week).
     var holidaySchedules = {
+      // Kevin 2026-12-10: Christmas week. Thu 12/24 runs the Saturday lineup; Fri 12/25 = closed;
+      // Sat 12/26 is a regular Saturday. (Matches the Zen Planner calendar set the same day.)
+      "2026-12-21": {
+        label: "Christmas Week\n" +
+               "Thu 12/24 (Christmas Eve): Saturday schedule\n" +
+               "Fri 12/25 (Christmas Day): all classes canceled\n" +
+               "Sat 12/26: regular Saturday schedule",
+        dayNotes: { 3: "Sat sched", 4: "Closed" },
+        days: {
+          3: [
+            ["6:00 AM — Hyrox",     "hyrox"],
+            ["7:00 AM — CrossFit",  "crossfit"],
+            ["8:00 AM — CrossFit",  "crossfit"],
+            ["8:00 AM — Hyrox",     "hyrox"],
+            ["9:00 AM — CrossFit",  "crossfit"],
+            ["9:00 AM — Hyrox",     "hyrox"],
+            ["10:00 AM — CrossFit", "crossfit"]
+          ],
+          4: []
+        }
+      },
+      // Kevin 2026-12-10: New Year's week. Thu 12/31 = regular morning/midday + only 4:00 PM
+      // (CrossFit + Hyrox) and 5:00 PM at night; Fri 1/1 runs the Saturday lineup; Sat 1/2 regular.
+      "2026-12-28": {
+        label: "New Year's Week\n" +
+               "Thu 12/31 (New Year's Eve): regular morning & midday classes · evening is only 4:00 PM (CrossFit + Hyrox) and 5:00 PM\n" +
+               "Fri 1/1 (New Year's Day): Saturday schedule\n" +
+               "Sat 1/2: regular Saturday schedule",
+        dayNotes: { 4: "Sat sched" },
+        days: {
+          3: [
+            ["5:00 AM — CrossFit",  "crossfit"],
+            ["5:30 AM — CrossFit",  "crossfit"],
+            ["6:00 AM — CrossFit",  "crossfit"],
+            ["6:30 AM — CrossFit",  "crossfit"],
+            ["7:45 AM — CrossFit",  "crossfit"],
+            ["9:45 AM — CrossFit",  "crossfit"],
+            ["11:00 AM — CrossFit", "crossfit"],
+            ["12:15 PM — CrossFit", "crossfit"],
+            ["4:00 PM — CrossFit",  "crossfit"],
+            ["4:00 PM — Hyrox",     "hyrox"],
+            ["5:00 PM — CrossFit",  "crossfit"]
+          ],
+          4: [
+            ["6:00 AM — Hyrox",     "hyrox"],
+            ["7:00 AM — CrossFit",  "crossfit"],
+            ["8:00 AM — CrossFit",  "crossfit"],
+            ["8:00 AM — Hyrox",     "hyrox"],
+            ["9:00 AM — CrossFit",  "crossfit"],
+            ["9:00 AM — Hyrox",     "hyrox"],
+            ["10:00 AM — CrossFit", "crossfit"]
+          ]
+        }
+      },
       // Kevin 2026-11-16: Thanksgiving week. Wed = regular morning/midday + only 4:00 & 5:00 PM at night;
       // Thu = closed; Fri runs the Saturday lineup; Sat is a regular Saturday.
       "2026-11-23": {
